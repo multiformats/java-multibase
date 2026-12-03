@@ -7,8 +7,15 @@ public class Base16 {
           "Must have an even number of hex digits to convert to bytes!");
     byte[] res = new byte[hex.length() / 2];
     for (int i = 0; i < res.length; i++)
-      res[i] = (byte) Integer.parseInt(hex.substring(2 * i, 2 * i + 2), 16);
+      res[i] = (byte) ((hexDigit(hex.charAt(2 * i)) << 4) | hexDigit(hex.charAt(2 * i + 1)));
     return res;
+  }
+
+  private static int hexDigit(char c) {
+    if (c >= '0' && c <= '9') return c - '0';
+    if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+    if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+    throw new IllegalArgumentException("Invalid character in Base16: '" + c + "'");
   }
 
   public static String encode(byte[] data) {
